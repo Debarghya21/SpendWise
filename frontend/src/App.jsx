@@ -20,7 +20,7 @@ const ALL_NAV = [
 ];
 
 const ROLE_NAV = {
-  DEPARTMENT_MANAGER: ['/', '/purchase-orders', '/suppliers'],
+  DEPARTMENT_MANAGER: ['/purchase-orders'],
   PROCUREMENT_MANAGER: ['/', '/purchase-orders', '/approvals', '/suppliers'],
   FINANCE: ['/', '/budgets', '/analytics'],
   SYSTEM: ['/', '/purchase-orders', '/approvals', '/suppliers', '/budgets', '/analytics', '/monitoring'],
