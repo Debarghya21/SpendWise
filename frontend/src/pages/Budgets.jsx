@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, inr } from '../services/api';
+import { api, inr, DEPARTMENTS } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
 import { Card, Message, Progress, StatusBadge } from '../components/ui';
 
@@ -7,7 +7,7 @@ export default function Budgets() {
   const { data: budgets, error, reload } = useFetch(() => api.budgets.list(), [], 5000);
   const { data: alerts } = useFetch(() => api.budgets.alerts(), [], 10000);
   const { data: reservations } = useFetch(() => api.budgets.reservations(), [], 5000);
-  const [form, setForm] = useState({ department: '', allocatedAmount: '', alertThreshold: 80 });
+  const [form, setForm] = useState({ department: DEPARTMENTS[0], allocatedAmount: '', alertThreshold: 80 });
   const [msg, setMsg] = useState({});
 
   const create = async (e) => {
@@ -17,7 +17,7 @@ export default function Budgets() {
         ...form, allocatedAmount: Number(form.allocatedAmount), alertThreshold: Number(form.alertThreshold),
       });
       setMsg({ success: `Budget created for ${b.department}` });
-      setForm({ department: '', allocatedAmount: '', alertThreshold: 80 });
+      setForm({ department: DEPARTMENTS[0], allocatedAmount: '', alertThreshold: 80 });
       reload();
     } catch (err) { setMsg({ error: err }); }
   };
@@ -29,7 +29,11 @@ export default function Budgets() {
       <Message error={error} />
       <Card title="Allocate Budget">
         <form className="form-grid" onSubmit={create}>
-          <label>Department<input value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })} required /></label>
+          <label>Department
+            <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
+              {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
+            </select>
+          </label>
           <label>Allocated amount (₹)<input type="number" min="0" value={form.allocatedAmount} onChange={(e) => setForm({ ...form, allocatedAmount: e.target.value })} required /></label>
           <label>Alert threshold (%)<input type="number" min="1" max="100" value={form.alertThreshold} onChange={(e) => setForm({ ...form, alertThreshold: e.target.value })} /></label>
           <div><button className="btn primary" type="submit">Create</button></div>
