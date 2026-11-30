@@ -47,6 +47,28 @@ API Gateway:  http://localhost/api
 RabbitMQ:     http://localhost:15672
 ```
 
+---
+
+## 👤 DEMO LOGIN — USERS
+
+Open **http://localhost:3000** and you will see the **SpendWise login screen**.  
+Enter one of the **User Names** below and select the matching **Role**.  
+No password required — this is a demo login.
+
+| User Name | Role to select | Pages visible |
+|---|---|---|
+| `nishanth` | **Department Manager** | Dashboard, Purchase Orders, Suppliers |
+| `debarghya` | **Department Manager** | Dashboard, Purchase Orders, Suppliers |
+| `jeevith` | **Procurement Manager** | Dashboard, Purchase Orders, Approvals, Suppliers |
+| `rahul.verma` | **Procurement Manager** | Dashboard, Purchase Orders, Approvals, Suppliers |
+| `himanshu` | **Finance** | Dashboard, Budgets, Spend Analytics |
+| `ananya.iyer` | **Finance** | Dashboard, Budgets, Spend Analytics |
+| `admin` | **System Admin** | All pages (full access) |
+
+> **Tip:** The User Name is free text — it is sent as the `X-User-Id` header to the backend. The **Role** selection controls what pages are visible and what API calls are permitted.
+
+---
+
 ### Quick API Tests
 ```bash
 # Test the API Gateway
