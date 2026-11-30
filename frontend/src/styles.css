@@ -92,6 +92,8 @@ label.checkbox input { width: auto; }
 .login-sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .login-form { display: flex; flex-direction: column; gap: 16px; }
 .login-btn { width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
+.login-btn:disabled { opacity: .45; cursor: not-allowed; }
+.role-readonly { background: #f5f6f7; color: var(--muted); cursor: default; }
 
 /* Shellbar user section */
 .shellbar { justify-content: flex-start; }
