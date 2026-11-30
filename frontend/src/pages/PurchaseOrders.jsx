@@ -9,9 +9,14 @@ const NEW_ITEM = { itemName: '', quantity: 1, unitPrice: '' };
 export default function PurchaseOrders() {
   const { user } = useAuth();
   const canCreate = user?.role === 'DEPARTMENT_MANAGER';
-  const { data: orders, error, reload } = useFetch(() => api.purchaseOrders.list(), [], 5000);
-  const { data: suppliers } = useFetch(() => api.suppliers.list({ status: 'ACTIVE' }), []);
-  const [form, setForm] = useState({ supplierId: '', department: DEPARTMENTS[0], category: CATEGORIES[0], description: '', submit: true });
+  const isDeptManager = user?.role === 'DEPARTMENT_MANAGER';
+  const userDept = user?.department || '';
+  const { data: orders, error, reload } = useFetch(
+    () => api.purchaseOrders.list(isDeptManager && userDept ? { department: userDept } : {}),
+    [userDept], 5000,
+  );
+  const [form, setForm] = useState({ supplierId: '', department: '', category: CATEGORIES[0], description: '', submit: true });
+  const { data: suppliers } = useFetch(() => api.suppliers.list({ status: 'ACTIVE', category: form.category || undefined }), [form.category]);
   const [items, setItems] = useState([{ itemName: 'Laptop', quantity: 10, unitPrice: 15000 }]);
   const [msg, setMsg] = useState({});
   const [lastResponse, setLastResponse] = useState(null);
@@ -24,6 +29,7 @@ export default function PurchaseOrders() {
     try {
       const res = await api.purchaseOrders.create({
         ...form,
+        department: isDeptManager && userDept ? userDept : form.department,
         supplierId: form.supplierId || suppliers?.[0]?.id,
         items: items.map((i) => ({ itemName: i.itemName, quantity: Number(i.quantity), unitPrice: Number(i.unitPrice) })),
       });
@@ -57,12 +63,16 @@ export default function PurchaseOrders() {
                   </select>
                 </label>
                 <label>Department
-                  <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
-                    {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
-                  </select>
+                  {isDeptManager && userDept ? (
+                    <input value={userDept} readOnly className="role-readonly" />
+                  ) : (
+                    <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
+                      {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
+                    </select>
+                  )}
                 </label>
                 <label>Category
-                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value, supplierId: '' })}>
                     {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </label>
@@ -102,7 +112,7 @@ export default function PurchaseOrders() {
         </div>
       )}
 
-      <Card title="All Purchase Orders">
+      <Card title={isDeptManager && userDept ? `Purchase Orders – ${userDept}` : 'All Purchase Orders'}>
         <Message error={error} />
         <table>
           <thead><tr><th>PO</th><th>Supplier</th><th>Department</th><th>Amount</th><th>Status</th><th>Reason</th><th>Actions</th></tr></thead>

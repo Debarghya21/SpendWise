@@ -13,8 +13,8 @@ function loadStored() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(loadStored);
 
-  function login(userId, role) {
-    const u = { userId, role };
+  function login(userId, role, department) {
+    const u = { userId, role, department: department || '' };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
     setUser(u);
   }

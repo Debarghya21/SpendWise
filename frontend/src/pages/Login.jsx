@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const DEMO_USERS = [
-  { userId: 'nishanth',    role: 'DEPARTMENT_MANAGER',  roleLabel: 'Department Manager' },
-  { userId: 'debarghya',  role: 'DEPARTMENT_MANAGER',  roleLabel: 'Department Manager' },
-  { userId: 'jeevith',    role: 'PROCUREMENT_MANAGER', roleLabel: 'Procurement Manager' },
-  { userId: 'rahul.verma',role: 'PROCUREMENT_MANAGER', roleLabel: 'Procurement Manager' },
-  { userId: 'himanshu',   role: 'FINANCE',             roleLabel: 'Finance' },
-  { userId: 'ananya.iyer',role: 'FINANCE',             roleLabel: 'Finance' },
-  { userId: 'admin',      role: 'SYSTEM',              roleLabel: 'System Admin' },
+  { userId: 'nishanth',    role: 'DEPARTMENT_MANAGER',  roleLabel: 'Department Manager',  department: 'Engineering' },
+  { userId: 'debarghya',  role: 'DEPARTMENT_MANAGER',  roleLabel: 'Department Manager',  department: 'Marketing' },
+  { userId: 'jeevith',    role: 'PROCUREMENT_MANAGER', roleLabel: 'Procurement Manager', department: '' },
+  { userId: 'rahul.verma',role: 'PROCUREMENT_MANAGER', roleLabel: 'Procurement Manager', department: '' },
+  { userId: 'himanshu',   role: 'FINANCE',             roleLabel: 'Finance',             department: '' },
+  { userId: 'ananya.iyer',role: 'FINANCE',             roleLabel: 'Finance',             department: '' },
+  { userId: 'admin',      role: 'SYSTEM',              roleLabel: 'System Admin',        department: '' },
 ];
 
 export default function Login() {
@@ -20,7 +20,7 @@ export default function Login() {
   function handleSubmit(e) {
     e.preventDefault();
     if (!user) return;
-    login(user.userId, user.role);
+    login(user.userId, user.role, user.department);
   }
 
   return (

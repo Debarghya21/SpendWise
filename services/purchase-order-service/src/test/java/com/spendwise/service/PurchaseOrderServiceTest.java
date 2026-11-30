@@ -50,7 +50,7 @@ class PurchaseOrderServiceTest {
 
     private CreatePurchaseOrderRequest request() {
         return new CreatePurchaseOrderRequest("SUP-101", "Engineering", "Laptops",
-                new BigDecimal("150000"), null, "eng.manager", true);
+                "Laptops for engineering team", new BigDecimal("150000"), null, "eng.manager", true);
     }
 
     @Test
@@ -81,7 +81,7 @@ class PurchaseOrderServiceTest {
     void inactiveSupplierIsRefused() {
         when(supplierClient.validate("SUP-105")).thenReturn(
                 new SupplierValidation("SUP-105", "Metro", "Facilities", "INACTIVE", false, "inactive"));
-        var req = new CreatePurchaseOrderRequest("SUP-105", "Engineering", null, BigDecimal.ONE, null, null, true);
+        var req = new CreatePurchaseOrderRequest("SUP-105", "Engineering", null, null, BigDecimal.ONE, null, null, true);
         assertThrows(ApiException.class, () -> service.create(req));
         verifyNoInteractions(budgetClient);
     }
