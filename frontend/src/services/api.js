@@ -1,9 +1,22 @@
 const BASE = import.meta.env.VITE_API_BASE || '';
 
+function getStoredUser() {
+  try {
+    const v = localStorage.getItem('spendwise_user');
+    return v ? JSON.parse(v) : null;
+  } catch { return null; }
+}
+
 async function request(path, { method = 'GET', body } = {}) {
+  const user = getStoredUser();
+  const headers = {};
+  if (body) headers['Content-Type'] = 'application/json';
+  if (user?.userId) headers['X-User-Id'] = user.userId;
+  if (user?.role) headers['X-User-Role'] = user.role;
+
   const res = await fetch(`${BASE}${path}`, {
     method,
-    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
