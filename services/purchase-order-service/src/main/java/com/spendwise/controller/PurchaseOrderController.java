@@ -3,6 +3,8 @@ package com.spendwise.controller;
 import com.spendwise.dto.CreatePurchaseOrderRequest;
 import com.spendwise.dto.DecisionRequest;
 import com.spendwise.dto.PurchaseOrderResponse;
+import com.spendwise.security.RequiresRole;
+import com.spendwise.security.UserRole;
 import com.spendwise.service.PurchaseOrderService;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
@@ -28,6 +30,7 @@ public class PurchaseOrderController {
     }
 
     @PostMapping
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER})
     public ResponseEntity<PurchaseOrderResponse> create(@Valid @RequestBody CreatePurchaseOrderRequest request) {
         PurchaseOrderResponse response = service.create(request);
         HttpStatus status = "PENDING_BUDGET_REVIEW".equals(response.status()) ? HttpStatus.ACCEPTED : HttpStatus.CREATED;
@@ -35,47 +38,55 @@ public class PurchaseOrderController {
     }
 
     @GetMapping
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER, UserRole.FINANCE})
     public List<PurchaseOrderResponse> list(@RequestParam(required = false) String status,
                                             @RequestParam(required = false) String department) {
         return service.list(status, department);
     }
 
     @GetMapping("/{id}")
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER, UserRole.FINANCE})
     public PurchaseOrderResponse get(@PathVariable String id) {
         return service.get(id);
     }
 
     @GetMapping("/{id}/history")
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER, UserRole.FINANCE})
     public Map<String, Object> history(@PathVariable String id) {
         return service.history(id);
     }
 
     @PostMapping("/{id}/submit")
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER})
     public PurchaseOrderResponse submit(@PathVariable String id) {
         return service.submit(id);
     }
 
     @PostMapping("/{id}/approve")
+    @RequiresRole({UserRole.PROCUREMENT_MANAGER})
     public PurchaseOrderResponse approve(@PathVariable String id, @RequestBody(required = false) DecisionRequest body) {
         return service.approve(id, body);
     }
 
     @PostMapping("/{id}/reject")
+    @RequiresRole({UserRole.PROCUREMENT_MANAGER})
     public PurchaseOrderResponse reject(@PathVariable String id, @RequestBody(required = false) DecisionRequest body) {
         return service.reject(id, body);
     }
 
     @PostMapping("/{id}/cancel")
+    @RequiresRole({UserRole.DEPARTMENT_MANAGER, UserRole.PROCUREMENT_MANAGER})
     public PurchaseOrderResponse cancel(@PathVariable String id, @RequestBody(required = false) DecisionRequest body) {
         return service.cancel(id, body);
     }
 
     @PostMapping("/{id}/complete")
+    @RequiresRole({UserRole.PROCUREMENT_MANAGER})
     public PurchaseOrderResponse complete(@PathVariable String id) {
         return service.complete(id);
     }
 
-    // ------------------------------------------------------------------ Observability for demos
+    // ------------------------------------------------------------------ Observability (unrestricted)
 
     @GetMapping("/system/circuit-breaker")
     public Map<String, Object> circuitBreaker() {
