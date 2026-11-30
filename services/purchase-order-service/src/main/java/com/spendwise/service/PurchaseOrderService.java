@@ -17,6 +17,7 @@ import com.spendwise.repository.OutboxEventRepository;
 import com.spendwise.repository.POApprovalRepository;
 import com.spendwise.repository.POStatusHistoryRepository;
 import com.spendwise.repository.PurchaseOrderRepository;
+import com.spendwise.security.UserContext;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -37,6 +38,7 @@ public class PurchaseOrderService {
     private final BudgetClient budgetClient;
     private final CircuitBreakerRegistry circuitBreakerRegistry;
     private final ObjectMapper objectMapper;
+    private final UserContext userContext;
 
     public PurchaseOrderService(PurchaseOrderRepository poRepository,
                                 POStatusHistoryRepository historyRepository,
@@ -45,7 +47,8 @@ public class PurchaseOrderService {
                                 SupplierClient supplierClient,
                                 BudgetClient budgetClient,
                                 CircuitBreakerRegistry circuitBreakerRegistry,
-                                ObjectMapper objectMapper) {
+                                ObjectMapper objectMapper,
+                                UserContext userContext) {
         this.poRepository = poRepository;
         this.historyRepository = historyRepository;
         this.approvalRepository = approvalRepository;
@@ -54,6 +57,7 @@ public class PurchaseOrderService {
         this.budgetClient = budgetClient;
         this.circuitBreakerRegistry = circuitBreakerRegistry;
         this.objectMapper = objectMapper;
+        this.userContext = userContext;
     }
 
     // ------------------------------------------------------------------ Commands
@@ -68,7 +72,9 @@ public class PurchaseOrderService {
         po.setCategory(req.category() != null && !req.category().isBlank() ? req.category() : supplier.category());
         po.setDepartment(req.department().trim());
         po.setDescription(req.description());
-        po.setRequestedBy(req.requestedBy() == null ? "department.manager" : req.requestedBy());
+        String requestedBy = req.requestedBy() != null ? req.requestedBy()
+                : (userContext.getUserId() != null ? userContext.getUserId() : "unknown");
+        po.setRequestedBy(requestedBy);
 
         List<ItemRequest> items = req.items();
         if (items != null && !items.isEmpty()) {
