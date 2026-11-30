@@ -65,7 +65,7 @@ public class PurchaseOrderService {
         PurchaseOrder po = new PurchaseOrder();
         po.setSupplierId(supplier.supplierId());
         po.setSupplierName(supplier.name());
-        po.setCategory(supplier.category());
+        po.setCategory(req.category() != null && !req.category().isBlank() ? req.category() : supplier.category());
         po.setDepartment(req.department().trim());
         po.setDescription(req.description());
         po.setRequestedBy(req.requestedBy() == null ? "department.manager" : req.requestedBy());

@@ -78,6 +78,8 @@ export const api = {
 
 export const DEPARTMENTS = ['Engineering', 'Marketing', 'Finance', 'Operations', 'HR'];
 
+export const CATEGORIES = ['IT Equipment', 'Office Supplies', 'Software & Cloud', 'Logistics', 'Facilities', 'Professional Services'];
+
 export const inr = (n) => new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0,
 }).format(Number(n || 0));

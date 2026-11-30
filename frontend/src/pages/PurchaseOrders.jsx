@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, inr, DEPARTMENTS } from '../services/api';
+import { api, inr, DEPARTMENTS, CATEGORIES } from '../services/api';
 import { useFetch } from '../hooks/useFetch';
 import { Card, Message, StatusBadge } from '../components/ui';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -11,7 +11,7 @@ export default function PurchaseOrders() {
   const canCreate = user?.role === 'DEPARTMENT_MANAGER';
   const { data: orders, error, reload } = useFetch(() => api.purchaseOrders.list(), [], 5000);
   const { data: suppliers } = useFetch(() => api.suppliers.list({ status: 'ACTIVE' }), []);
-  const [form, setForm] = useState({ supplierId: '', department: DEPARTMENTS[0], description: '', submit: true });
+  const [form, setForm] = useState({ supplierId: '', department: DEPARTMENTS[0], category: CATEGORIES[0], description: '', submit: true });
   const [items, setItems] = useState([{ itemName: 'Laptop', quantity: 10, unitPrice: 15000 }]);
   const [msg, setMsg] = useState({});
   const [lastResponse, setLastResponse] = useState(null);
@@ -59,6 +59,11 @@ export default function PurchaseOrders() {
                 <label>Department
                   <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
                     {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
+                  </select>
+                </label>
+                <label>Category
+                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                    {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                   </select>
                 </label>
                 <label className="span-2">Description

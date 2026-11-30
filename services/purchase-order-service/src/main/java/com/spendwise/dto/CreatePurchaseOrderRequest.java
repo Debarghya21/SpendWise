@@ -14,6 +14,7 @@ import java.util.List;
 public record CreatePurchaseOrderRequest(
         @NotBlank String supplierId,
         @NotBlank String department,
+        String category,
         String description,
         @DecimalMin(value = "0.01") BigDecimal amount,
         @Valid List<ItemRequest> items,
