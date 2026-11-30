@@ -83,3 +83,20 @@ label.checkbox input { width: auto; }
 .cb-closed { background: #e6f4ea; color: var(--ok); }
 .cb-open { background: #fde8e8; color: var(--danger); }
 .cb-half_open { background: #fef3e6; color: var(--warn); }
+
+/* Login */
+.login-bg { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.login-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 40px 36px; width: 360px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.login-header { text-align: center; margin-bottom: 28px; }
+.login-logo { font-size: 26px; font-weight: 700; color: var(--shell); letter-spacing: .5px; }
+.login-sub { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-btn { width: 100%; padding: 10px; font-size: 14px; margin-top: 4px; }
+
+/* Shellbar user section */
+.shellbar { justify-content: flex-start; }
+.shellbar-user { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.shellbar-username { font-size: 13px; color: rgba(255,255,255,.9); }
+.shellbar-role { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: rgba(255,255,255,.18); color: #fff; }
+.btn-logout { background: transparent; border: 1px solid rgba(255,255,255,.5); color: #fff; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.btn-logout:hover { background: rgba(255,255,255,.12); }
