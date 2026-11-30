@@ -27,7 +27,7 @@ export default function Budgets() {
       <h2>Departmental Budgets</h2>
       <Message {...msg} />
       <Message error={error} />
-      <Card title="Allocate Budget">
+      <Card title="Add Budget">
         <form className="form-grid" onSubmit={create}>
           <label>Department
             <select value={form.department} onChange={(e) => setForm({ ...form, department: e.target.value })}>
@@ -36,7 +36,7 @@ export default function Budgets() {
           </label>
           <label>Allocated amount (₹)<input type="number" min="0" value={form.allocatedAmount} onChange={(e) => setForm({ ...form, allocatedAmount: e.target.value })} required /></label>
           <label>Alert threshold (%)<input type="number" min="1" max="100" value={form.alertThreshold} onChange={(e) => setForm({ ...form, alertThreshold: e.target.value })} /></label>
-          <div><button className="btn primary" type="submit">Create</button></div>
+          <div><button className="btn primary" type="submit">Add Budget</button></div>
         </form>
       </Card>
 
